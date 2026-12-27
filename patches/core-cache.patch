@@ -1,0 +1,20 @@
+--- a/core/src/agents/tools.ts
++++ b/core/src/agents/tools.ts
+@@ -193,6 +193,7 @@
+     },
+     toModelOutput: ({ toolCallId, output }) => {
+       const image = pendingImages.get(toolCallId);
++      pendingImages.delete(toolCallId);
+       if (!image) return { type: "json", value: output };
+       return {
+         type: "content",
+--- a/core/lib/index.cjs
++++ b/core/lib/index.cjs
+@@ -2426,6 +2426,7 @@
+     }, "execute"),
+     toModelOutput: /* @__PURE__ */ __name(({ toolCallId, output }) => {
+       const image = pendingImages.get(toolCallId);
++      pendingImages.delete(toolCallId);
+       if (!image) return { type: "json", value: output };
+       return {
+         type: "content",

@@ -1,0 +1,31 @@
+# 合并进原有 plugins 和 yesimbot 配置，勿重复注册。替换频道占位符。
+plugins:
+  yesimbot:
+    chatModel: deepseek:deepseek-v4.1-flash
+    visionModel: deepseek:deepseek-v4.1-flash
+    imageInput: true
+    allowedChannels:
+      - platform: qq
+        channelId: "YOUR_QQ_CHANNEL_ID"
+  ./rina-will.cjs:
+    interest: 0.75
+    invitation: 0.9
+    ordinary: 0.15
+    help: 0.35
+    image: 0.1
+    gap: 40
+    ordinaryGap: 120
+  ./rina-learning.cjs:
+    autoBlockBotNames: true
+    maskNames: true
+    ignoreBotMentions: true
+    observeAllChannels: false
+    maxHistoryAgeDays: 60
+    maxScanMessages: 5000
+    maxExamples: 6
+    maxMessagesPerExample: 8
+    maxPromptTokens: 3500
+    refreshIntervalMinutes: 30
+    summaryModel: deepseek:deepseek-v4.1-flash
+    reflectionModel: deepseek:deepseek-v4.1-flash
+    maxInjectedReflections: 6
